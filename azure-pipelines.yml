@@ -1,0 +1,56 @@
+trigger:
+  branches:
+    include:
+      - master
+  paths:
+    include:
+      - flow-inventory-manager/*
+
+pr:
+  branches:
+    include:
+      - master
+  paths:
+    include:
+      - flow-inventory-manager/*
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - task: NodeTool@0
+    displayName: Use Node.js 20
+    inputs:
+      versionSpec: 20.x
+
+  - script: npm ci
+    displayName: Install dependencies
+    workingDirectory: $(Build.SourcesDirectory)/flow-inventory-manager
+
+  - script: npm run format:check
+    displayName: Check formatting
+    workingDirectory: $(Build.SourcesDirectory)/flow-inventory-manager
+
+  - script: npm run lint
+    displayName: Lint
+    workingDirectory: $(Build.SourcesDirectory)/flow-inventory-manager
+
+  - script: npm test
+    displayName: Test
+    workingDirectory: $(Build.SourcesDirectory)/flow-inventory-manager
+
+  - script: npm run build
+    displayName: Build and verify distribution
+    workingDirectory: $(Build.SourcesDirectory)/flow-inventory-manager
+
+  - script: npm run validate
+    displayName: Validate ToolBox manifest
+    workingDirectory: $(Build.SourcesDirectory)/flow-inventory-manager
+
+  - script: npm audit --omit=dev --audit-level=high
+    displayName: Audit production dependencies
+    workingDirectory: $(Build.SourcesDirectory)/flow-inventory-manager
+
+  - script: npm run package:check
+    displayName: Inspect npm package
+    workingDirectory: $(Build.SourcesDirectory)/flow-inventory-manager

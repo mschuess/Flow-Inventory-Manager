@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Flow Inventory connected steps icon</title>
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17 17h16c8 0 14 6 14 14v3" stroke-width="5"/>
+    <path d="m40 28 7 7 7-7" stroke-width="5"/>
+    <circle cx="14" cy="17" r="7" fill="currentColor" stroke="none"/>
+    <circle cx="47" cy="42" r="8" stroke-width="5"/>
+    <path d="m53 48 7 7" stroke-width="5"/>
+    <path d="M14 29v13h18" stroke-width="4" stroke-dasharray="1 8"/>
+  </g>
+</svg>

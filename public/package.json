@@ -1,0 +1,24 @@
+{
+  "name": "@avi-spl/flow-inventory-manager",
+  "version": "0.1.0",
+  "displayName": "Flow Inventory",
+  "description": "Inventory and analyze Power Automate cloud flows and their connectors.",
+  "main": "index.html",
+  "icon": "icon.svg",
+  "license": "MIT",
+  "contributors": [
+    {
+      "name": "Matt Schuessler",
+      "url": "https://github.com/mschuess"
+    }
+  ],
+  "configurations": {
+    "repository": "https://github.com/mschuess/Flow-Inventory-Manager",
+    "website": "https://github.com/mschuess/Flow-Inventory-Manager",
+    "readmeUrl": "https://raw.githubusercontent.com/mschuess/Flow-Inventory-Manager/main/README.md"
+  },
+  "features": {
+    "multiConnection": "none",
+    "minAPI": "1.2.0"
+  }
+}
